@@ -36,6 +36,49 @@ Proyecto sencillo con Arduino que muestra la temperatura del cuarto en una panta
 
 Todos los módulos se alimentan con 5V y GND del Arduino.
 
+### Diagrama de conexiones
+
+```mermaid
+flowchart LR
+    subgraph Sensores
+        DHT["🌡️ DHT11"]
+        MIC["🎤 Sensor de sonido"]
+    end
+
+    ARD(["Arduino UNO"])
+
+    subgraph Salidas
+        LCD["📟 LCD 16x2 I2C"]
+        RELAY["🔌 Módulo relé"]
+        BUZ["🔔 Buzzer"]
+    end
+
+    LAMP["💡 Luz del cuarto<br/>(110V/220V AC)"]
+
+    DHT -- "DATA → D2" --> ARD
+    MIC -- "DO → D3" --> ARD
+    ARD -- "D4 → IN" --> RELAY
+    ARD -- "D11 → +" --> BUZ
+    ARD -- "A4 → SDA<br/>A5 → SCL" --> LCD
+    RELAY -- "COM / NO" --> LAMP
+```
+
+```
+                  +-------------------+
+   DHT11 DATA --->| D2             A4 |---> SDA  LCD 16x2 I2C
+   MIC DO ------->| D3             A5 |---> SCL
+                  |                   |
+   Relé IN <------| D4                |
+   Buzzer + <-----| D11               |
+                  |                   |
+   VCC módulos <--| 5V            GND |---> GND módulos (y buzzer -)
+                  +-------------------+
+                       Arduino UNO
+
+   Relé:  COM ---- Fase de la red
+          NO  ---- Lámpara ---- Neutro
+```
+
 > ⚠️ **Precaución:** el relé controla la luz del cuarto, que funciona con corriente alterna (110V/220V). Si no tienes experiencia con instalaciones eléctricas, pide ayuda a alguien que sí la tenga.
 
 ## Librerías necesarias
