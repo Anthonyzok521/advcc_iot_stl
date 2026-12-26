@@ -125,3 +125,7 @@ Si la LCD no muestra nada, prueba con la dirección I2C `0x3F` en lugar de `0x27
 ## Autor
 
 **Anthony Carrillo** — Advanced Community
+
+## Licencia
+
+Este proyecto está bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
